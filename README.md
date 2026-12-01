@@ -21,7 +21,7 @@ A SQL project that audits the quality of a social media behaviour dataset, remod
 |---|---|
 | **Source** | [dataset name and link] |
 | **Size** | 300 rows, 66 columns, one row per participant |
-| **Nature of data** | Synthetic (AI-generated). Every row is flagged `synthetic_flag = 1` in the dataset. |
+| **Nature of data** | Download from Kaggle |
 
 The CSV is in the `csv_file` folder.
 
