@@ -1,66 +1,113 @@
-# Social Media Usage, Dopamine & Productivity Analysis (MySQL)
+# Social Media Usage, Dopamine & Productivity Analysis
 
-A SQL project that checks the quality of a social media behaviour dataset, remodels it into a star schema, and analyses how daily social media use relates to dopamine dysregulation, productivity, sleep and addiction risk.
+A SQL project that audits the quality of a social media behaviour dataset, remodels it into a star schema, and analyses how daily social media use relates to dopamine dysregulation, productivity, sleep and addiction risk.
 
 **Tools:** MySQL, MySQL Workbench
 
-## Questions this project answers
+---
+
+## Questions This Project Answers
 
 1. Do people who use social media more have higher dopamine dysregulation and lower productivity?
 2. How strong is the relationship between daily usage hours and dysregulation?
 3. Which platforms, age groups and employment groups show the highest risk?
 4. How many participants fall into each addiction risk level?
 
+---
+
 ## Dataset
 
-- **Source:** [dataset name and link]
-- **Size:** [N] rows and about 60 columns, one row per participant
-- **Note:** [This is a synthetic / survey-style dataset. Write the truth here.]
-- The raw CSV is not included in this repo. [Download it from the link above and import it into a table named `social_media_dopamine_productivity`.]
+| | |
+|---|---|
+| **Source** | [dataset name and link] |
+| **Size** | [N] rows, about 60 columns, one row per participant |
+| **Nature of data** | [Synthetic / survey-style. Write the truth here.] |
 
-## What I did
 
-### 1. Data quality checks (`01_data_quality_checks.sql`)
-Checked the raw table for nulls, duplicate participant IDs, extra spaces, inconsistent text case, out-of-range values and distinct values. Instead of typing about 60 columns by hand, I wrote queries on `information_schema.columns` that generate each check for every column.
+---
 
-**Result:** [Write what you found, for example "No nulls or duplicates found" or "X rows had problems, and I fixed them by ..."]
+## Project Structure
 
-### 2. Star schema (`02_star_schema.sql`)
-Split the single flat table into three tables and loaded them with `INSERT ... SELECT` and joins:
+```
+├── 01_data_quality_checks.sql
+├── 02_star_schema.sql
+└── 03_analysis.sql
+```
 
-- `dim_participant`: age, gender, education level, employment status
-- `dim_platform`: primary platform
-- `fact_social_media_behavior`: usage, sleep, focus, productivity and risk measures
+---
 
-![ER diagram](screenshots/er_diagram.png)
+## What I Did
+
+### 1. Data Quality Checks (`01_data_quality_checks.sql`)
+
+Checked the raw table for:
+
+- Null values
+- Duplicate participant IDs
+- Extra spaces
+- Inconsistent text case
+- Out-of-range values
+- Distinct values per column
+
+Instead of typing out checks for about 60 columns by hand, I wrote queries on `information_schema.columns` that generate each check for every column automatically.
+
+**Result:** [Write what you found, e.g. "No nulls or duplicates found" or "X rows had problems, fixed by ..."]
+
+### 2. Star Schema (`02_star_schema.sql`)
+
+Split the single flat table into three tables and loaded them using `INSERT ... SELECT` with joins.
+
+| Table | Type | Contents |
+|---|---|---|
+| `dim_participant` | Dimension | Age, gender, education level, employment status |
+| `dim_platform` | Dimension | Primary platform |
+| `fact_social_media_behavior` | Fact | Usage, sleep, focus, productivity and risk measures |
+
+The fact table links to both dimension tables through foreign keys.
 
 ### 3. Analysis (`03_analysis.sql`)
-Twelve queries using CTEs, `NTILE`, `RANK`, `DENSE_RANK`, `ROW_NUMBER`, subqueries, `GROUP BY` with `HAVING`, `CASE` bucketing, joins, and a correlation calculated directly in SQL.
 
-## Key findings
+Twelve queries using:
 
-1. [Quartile result, for example "The highest-usage quartile averaged X dysregulation vs Y for the lowest."]
-2. [Correlation result, for example "Correlation between daily hours and dysregulation was X."]
-3. [Third result, for example risk level counts, or the platform with the highest average dysregulation.]
+- CTEs and subqueries
+- Window functions: `NTILE`, `RANK`, `DENSE_RANK`, `ROW_NUMBER`
+- `GROUP BY` with `HAVING`
+- `CASE` bucketing
+- Joins across the fact and dimension tables
+- A correlation coefficient calculated directly in SQL
 
-![Usage quartiles output](screenshots/usage_quartiles.png)
+---
 
-## SQL skills used
+## Key Findings
 
-Joins, CTEs, window functions (`NTILE`, `RANK`, `DENSE_RANK`, `ROW_NUMBER`), subqueries, `GROUP BY` / `HAVING`, `CASE`, conditional aggregation, `information_schema`, star schema design.
+1. **Usage quartiles:** [e.g. "The highest-usage quartile averaged X dysregulation vs Y for the lowest."]
+2. **Correlation:** [e.g. "Correlation between daily hours and dysregulation was X."]
+3. **Risk and platforms:** [e.g. risk level counts, or the platform with the highest average dysregulation.]
 
-## How to run
+---
 
-1. Import the raw CSV into MySQL as `social_media_dopamine_productivity` (database `social_media_analytics`).
+## SQL Skills Used
+
+Joins, CTEs, window functions, subqueries, `GROUP BY` / `HAVING`, `CASE`, conditional aggregation, `information_schema`, star schema design.
+
+---
+
+## How to Run
+
+1. Import the raw CSV into MySQL as `social_media_dopamine_productivity` (database: `social_media_analytics`).
 2. Run `01_data_quality_checks.sql`.
 3. Run `02_star_schema.sql`.
 4. Run `03_analysis.sql`.
 
+---
+
 ## Limitations
 
 - The data is [synthetic / self-reported], so the findings show patterns in this dataset and do not prove cause and effect.
-- Correlation does not mean usage causes dysregulation.
+- Correlation does not mean that usage causes dysregulation.
 
-## About me
+---
 
-Sunny Kashyap | Data analyst fresher, Delhi | [LinkedIn link] | [GitHub link]
+## About Me
+
+**Sunny Kashyap** |
