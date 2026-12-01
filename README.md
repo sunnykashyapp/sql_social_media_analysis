@@ -20,15 +20,17 @@ A SQL project that audits the quality of a social media behaviour dataset, remod
 | | |
 |---|---|
 | **Source** | [dataset name and link] |
-| **Size** | [N] rows, about 60 columns, one row per participant |
-| **Nature of data** | [Synthetic / survey-style. Write the truth here.] |
+| **Size** | 300 rows, 66 columns, one row per participant |
+| **Nature of data** | Synthetic (AI-generated). Every row is flagged `synthetic_flag = 1` in the dataset. |
 
+The CSV is in the `csv_file` folder.
 
 ---
 
 ## Project Structure
 
 ```
+├── csv_file/
 ├── 01_data_quality_checks.sql
 ├── 02_star_schema.sql
 └── 03_analysis.sql
@@ -49,9 +51,9 @@ Checked the raw table for:
 - Out-of-range values
 - Distinct values per column
 
-Instead of typing out checks for about 60 columns by hand, I wrote queries on `information_schema.columns` that generate each check for every column automatically.
+Instead of typing out checks for 66 columns by hand, I wrote queries on `information_schema.columns` that generate each check for every column automatically.
 
-**Result:** [Write what you found, e.g. "No nulls or duplicates found" or "X rows had problems, fixed by ..."]
+**Result:** No duplicate participant IDs, extra spaces or text case problems. Missing values were found only in `secondary_platform` (3 rows) and `severity_stage` (89 rows). I left the data unchanged.
 
 ### 2. Star Schema (`02_star_schema.sql`)
 
@@ -80,9 +82,9 @@ Twelve queries using:
 
 ## Key Findings
 
-1. **Usage quartiles:** [e.g. "The highest-usage quartile averaged X dysregulation vs Y for the lowest."]
-2. **Correlation:** [e.g. "Correlation between daily hours and dysregulation was X."]
-3. **Risk and platforms:** [e.g. risk level counts, or the platform with the highest average dysregulation.]
+1. **Usage quartiles:** The highest-usage quartile (about 6.8 hours a day) averaged 8.1 on the dopamine dysregulation index, against 1.2 for the lowest quartile (about 1.6 hours a day). Productivity self-rating fell from 9.2 to 3.7.
+2. **Correlation:** Daily hours and dopamine dysregulation had a correlation of about 0.99. This is unusually strong, which is expected for synthetic data.
+3. **Platforms and age:** TikTok users had the highest average dysregulation (8.3), against 5.6 for Instagram and 5.4 for YouTube. The 13-17 age group scored highest (9.0).
 
 ---
 
@@ -103,11 +105,11 @@ Joins, CTEs, window functions, subqueries, `GROUP BY` / `HAVING`, `CASE`, condit
 
 ## Limitations
 
-- The data is [synthetic / self-reported], so the findings show patterns in this dataset and do not prove cause and effect.
+- The data is synthetic (AI-generated), so the findings show patterns in this dataset and do not describe real people.
 - Correlation does not mean that usage causes dysregulation.
 
 ---
 
 ## About Me
 
-**Sunny Kashyap** |
+**Sunny Kashyap** | [LinkedIn](https://www.linkedin.com/in/sunnykashyap1111) | [GitHub](https://github.com/sunnykashyapp)
